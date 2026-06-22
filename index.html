@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Model Canvas · Joyerías Te Quiero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #B8960C;
+      --gold-light: #D4AF37;
+      --gold-pale: #F5EEC8;
+      --ink: #0D0D0D;
+      --ink-mid: #2A2A2A;
+      --cream: #FAF7F2;
+      --cream-dark: #F0EBE1;
+      --burgundy: #7C2D3F;
+      --burgundy-light: #A84158;
+      --muted: #6B6560;
+      --border: #E2D9CC;
+      --white: #FFFFFF;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--ink);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(184,150,12,0.3);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-gem {
+      width: 32px;
+      height: 32px;
+      position: relative;
+    }
+
+    .brand-gem svg { width: 100%; height: 100%; }
+
+    .brand-text h1 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .brand-text p {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ─── HORIZON TOGGLE ─── */
+    .horizon-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(184,150,12,0.25);
+      border-radius: 40px;
+      padding: 4px 6px;
+    }
+
+    .horizon-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 5px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      color: rgba(255,255,255,0.45);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .horizon-label.active {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .toggle-divider {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ─── SUBHEADER ─── */
+    .subheader {
+      background: var(--ink-mid);
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .horizon-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .horizon-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      transition: background 0.3s var(--ease);
+    }
+
+    .horizon-dot.future { background: var(--burgundy-light); }
+
+    .horizon-text {
+      transition: opacity 0.2s;
+    }
+
+    .canvas-hint {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CANVAS WRAPPER ─── */
+    .canvas-wrapper {
+      padding: 28px 24px 48px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ─── CANVAS GRID ─── */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 10px;
+    }
+
+    /* ─── BLOCK ─── */
+    .block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px 16px;
+      position: relative;
+      cursor: pointer;
+      transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.15s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+    }
+
+    .block:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(184,150,12,0.12);
+      transform: translateY(-1px);
+    }
+
+    .block.expanded {
+      border-color: var(--gold);
+      box-shadow: 0 6px 28px rgba(184,150,12,0.18);
+      z-index: 10;
+    }
+
+    .block.future-mode {
+      border-color: rgba(124,45,63,0.25);
+    }
+
+    .block.future-mode:hover,
+    .block.future-mode.expanded {
+      border-color: var(--burgundy);
+      box-shadow: 0 4px 20px rgba(124,45,63,0.14);
+    }
+
+    /* Block header */
+    .block-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .block-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .block-number {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .block.future-mode .block-number { color: var(--burgundy); }
+
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .block-icon {
+      font-size: 1.3rem;
+      opacity: 0.6;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Block summary (always visible) */
+    .block-summary {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+      transition: opacity 0.2s;
+    }
+
+    /* Block tags */
+    .block-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: var(--cream-dark);
+      color: var(--ink-mid);
+      border: 1px solid var(--border);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .tag.gold { background: var(--gold-pale); border-color: var(--gold); color: #7A6300; }
+    .tag.burgundy { background: rgba(124,45,63,0.08); border-color: rgba(124,45,63,0.3); color: var(--burgundy); }
+
+    /* Expand indicator */
+    .expand-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 0.6rem;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s;
+      letter-spacing: 0.06em;
+    }
+
+    .block:hover .expand-hint { opacity: 1; }
+
+    /* ─── DETAIL PANEL ─── */
+    .detail-panel {
+      display: none;
+      grid-column: 1 / -1;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      animation: slideDown 0.25s var(--ease);
+      position: relative;
+    }
+
+    .detail-panel.future-mode {
+      border-color: var(--burgundy);
+    }
+
+    .detail-panel.visible { display: block; }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 3px;
+      transition: background 0.15s;
+    }
+
+    .detail-close:hover { background: var(--cream-dark); }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-icon { font-size: 2rem; }
+
+    .detail-title-group h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .detail-title-group p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-body { grid-template-columns: 1fr; }
+    }
+
+    .detail-section h3 {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .detail-section.future-section h3 { color: var(--burgundy); }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-list li {
+      font-size: 0.82rem;
+      color: var(--ink-mid);
+      line-height: 1.5;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: '·';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .detail-section.future-section .detail-list li::before { color: var(--burgundy); }
+
+    /* ─── BOTTOM ROW: Revenue / Costs ─── */
+    .bottom-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .block.revenue {
+      background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+      border-color: rgba(184,150,12,0.3);
+      min-height: 140px;
+    }
+
+    .block.revenue .block-title { color: var(--gold-light); }
+    .block.revenue .block-number { color: rgba(212,175,55,0.6); }
+    .block.revenue .block-summary { color: rgba(255,255,255,0.5); }
+    .block.revenue .tag { background: rgba(212,175,55,0.1); border-color: rgba(212,175,55,0.3); color: var(--gold-light); }
+    .block.revenue .expand-hint { color: var(--gold-light); }
+
+    .block.costs {
+      background: linear-gradient(135deg, #1A0A10 0%, #2A0F1A 100%);
+      border-color: rgba(124,45,63,0.3);
+      min-height: 140px;
+    }
+
+    .block.costs .block-title { color: #E07090; }
+    .block.costs .block-number { color: rgba(168,65,88,0.7); }
+    .block.costs .block-summary { color: rgba(255,255,255,0.5); }
+    .block.costs .tag { background: rgba(124,45,63,0.15); border-color: rgba(124,45,63,0.4); color: #E07090; }
+    .block.costs .expand-hint { color: #E07090; }
+
+    /* ─── GRID PLACEMENT ─── */
+    .block[data-id="socios"]       { grid-column: 1; grid-row: 1 / 3; }
+    .block[data-id="actividades"]  { grid-column: 2; grid-row: 1; }
+    .block[data-id="propuesta"]    { grid-column: 3; grid-row: 1 / 3; }
+    .block[data-id="relaciones"]   { grid-column: 4; grid-row: 1; }
+    .block[data-id="segmentos"]    { grid-column: 5; grid-row: 1 / 3; }
+    .block[data-id="recursos"]     { grid-column: 2; grid-row: 2; }
+    .block[data-id="canales"]      { grid-column: 4; grid-row: 2; }
+
+    /* Panel placement after first row */
+    .detail-panel[data-after="row1"] { grid-column: 1 / -1; grid-row: 2; }
+    .detail-panel[data-after="row2"] { grid-column: 1 / -1; grid-row: 3; }
+    .detail-panel[data-after="bottom"] { grid-column: 1 / -1; }
+
+    /* Bottom row spans */
+    .bottom-row { grid-column: 1 / -1; }
+
+    /* ─── VALUE PROP SPECIAL STYLE ─── */
+    .block[data-id="propuesta"] {
+      background: linear-gradient(160deg, #FFFDF8 0%, #FFF8E7 100%);
+      border-color: var(--gold);
+      border-width: 2px;
+    }
+
+    .block[data-id="propuesta"].future-mode {
+      background: linear-gradient(160deg, #FFF8FB 0%, #FFE8F0 100%);
+      border-color: var(--burgundy);
+    }
+
+    .block[data-id="propuesta"] .block-title { font-size: 1.2rem; }
+
+    /* ─── HORIZON BADGE ─── */
+    .horizon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 10px 2px 7px;
+      border-radius: 20px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .horizon-badge.present {
+      background: var(--gold-pale);
+      color: #7A6300;
+      border: 1px solid rgba(184,150,12,0.35);
+    }
+
+    .horizon-badge.future {
+      background: rgba(124,45,63,0.1);
+      color: var(--burgundy);
+      border: 1px solid rgba(124,45,63,0.3);
+    }
+
+    .horizon-badge::before {
+      content: '◆';
+      font-size: 0.5rem;
+    }
+
+    /* ─── LEGEND ─── */
+    .canvas-legend {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .legend-dot.gold { background: var(--gold); }
+    .legend-dot.burgundy { background: var(--burgundy); }
+    .legend-dot.ink { background: var(--ink); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .canvas-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .block[data-id="socios"],
+      .block[data-id="actividades"],
+      .block[data-id="propuesta"],
+      .block[data-id="relaciones"],
+      .block[data-id="segmentos"],
+      .block[data-id="recursos"],
+      .block[data-id="canales"] {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .bottom-row { grid-template-columns: 1fr; }
+      header { padding: 14px 16px; flex-wrap: wrap; gap: 12px; }
+      .canvas-wrapper { padding: 16px 12px 40px; }
+    }
+
+    @media (max-width: 600px) {
+      .canvas-grid { grid-template-columns: 1fr; }
+      .horizon-label { font-size: 0.65rem; padding: 5px 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div class="header-brand">
+    <div class="brand-gem">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="20,4 36,14 36,26 20,36 4,26 4,14" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+        <polygon points="20,10 30,17 30,23 20,30 10,23 10,17" fill="rgba(212,175,55,0.15)" stroke="#D4AF37" stroke-width="0.8"/>
+        <line x1="4" y1="14" x2="20" y2="10" stroke="#D4AF37" stroke-width="0.6" opacity="0.5"/>
+        <line x1="36" y1="14" x2="20" y2="10" stroke="#D4AF37" stroke-width="0.6" opacity="0.5"/>
+        <line x1="4" y1="26" x2="20" y2="30" stroke="#D4AF37" stroke-width="0.6" opacity="0.5"/>
+        <line x1="36" y1="26" x2="20" y2="30" stroke="#D4AF37" stroke-width="0.6" opacity="0.5"/>
+        <circle cx="20" cy="20" r="2" fill="#D4AF37" opacity="0.7"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Joyerías Te Quiero</h1>
+      <p>Business Model Canvas · 2025 – 2030</p>
+    </div>
+  </div>
+
+  <div class="horizon-toggle">
+    <span class="horizon-label active" data-horizon="present" onclick="setHorizon('present')">Hoy 2025</span>
+    <span class="toggle-divider">→</span>
+    <span class="horizon-label" data-horizon="future" onclick="setHorizon('future')">Visión 2030</span>
+  </div>
+</header>
+
+<div class="subheader">
+  <div class="horizon-indicator">
+    <div class="horizon-dot" id="horizonDot"></div>
+    <span class="horizon-text" id="horizonText">Situación actual · Joyerías Te Quiero, Tenerife</span>
+  </div>
+  <span class="canvas-hint">Haz clic en cualquier bloque para ver el detalle completo</span>
+</div>
+
+<!-- ─── CANVAS ─── -->
+<div class="canvas-wrapper">
+  <div class="canvas-legend">
+    <div class="legend-item"><div class="legend-dot gold"></div> Situación 2025</div>
+    <div class="legend-item"><div class="legend-dot burgundy"></div> Objetivo 2030</div>
+    <div class="legend-item"><div class="legend-dot ink"></div> Ingresos y Costes</div>
+  </div>
+
+  <div class="canvas-grid" id="canvasGrid">
+
+    <!-- 1. SOCIOS CLAVE -->
+    <div class="block" data-id="socios" onclick="toggleBlock('socios')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">01</span>
+          <span class="block-title">Socios Clave</span>
+        </div>
+        <span class="block-icon">🤝</span>
+      </div>
+      <p class="block-summary" data-present="Proveedores de metales preciosos (oro, plata), refinerías y compañías de empeño. SAR Recycling como socio estratégico de abastecimiento." data-future="Red ampliada de fabricantes y refinerías para diversificar suministro. Alianzas estratégicas con operadores locales menores para adquisiciones. Socios de e-commerce y logística.">Proveedores de metales preciosos, refinerías y socios de abastecimiento en Tenerife y Canarias.</p>
+      <div class="block-tags">
+        <span class="tag gold">SAR Recycling</span>
+        <span class="tag">Refinerías</span>
+        <span class="tag">Fabricantes</span>
+        <span class="tag future-tag burgundy" style="display:none">Alianzas estrat.</span>
+        <span class="tag future-tag burgundy" style="display:none">Logística</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 2. ACTIVIDADES CLAVE -->
+    <div class="block" data-id="actividades" onclick="toggleBlock('actividades')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">02</span>
+          <span class="block-title">Actividades Clave</span>
+        </div>
+        <span class="block-icon">⚙️</span>
+      </div>
+      <p class="block-summary" data-present="Venta al por menor en tiendas físicas (Tenerife). Compra-venta de oro y empeños. Gestión de stock y escaparates." data-future="Expansión multinsular (Gran Canaria, Lanzarote, La Palma). Gestión omnicanal con e-commerce activo. Implantación de ERP y trazabilidad de inventario.">Venta en tiendas físicas, compra-venta de oro, empeños y gestión de stock.</p>
+      <div class="block-tags">
+        <span class="tag">Venta física</span>
+        <span class="tag gold">Compra-venta oro</span>
+        <span class="tag">Empeños</span>
+        <span class="tag future-tag burgundy" style="display:none">E-commerce</span>
+        <span class="tag future-tag burgundy" style="display:none">ERP</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 3. PROPUESTA DE VALOR (CENTRAL) -->
+    <div class="block" data-id="propuesta" onclick="toggleBlock('propuesta')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">03 · CENTRO</span>
+          <span class="block-title">Propuesta de Valor</span>
+        </div>
+        <span class="block-icon">💎</span>
+      </div>
+      <p class="block-summary" data-present="Democratizar el lujo: joyería accesible y significativa para todas las edades, estilos y niveles adquisitivos. Transparencia en precios, compra-venta y empeños. Valor refugio del oro." data-future="Cadena de joyería líder en Canarias. Microlujo, personalización y sostenibilidad. Marca propia diferenciada. E-commerce con experiencia de cliente excelente en cada punto de contacto.">Democratizar el lujo. Joyería accesible, transparente y significativa como bien de consumo, símbolo emocional e inversión segura.</p>
+      <div class="block-tags">
+        <span class="tag gold">Lujo accesible</span>
+        <span class="tag gold">Valor refugio</span>
+        <span class="tag">Transparencia</span>
+        <span class="tag future-tag burgundy" style="display:none">Marca propia</span>
+        <span class="tag future-tag burgundy" style="display:none">Microlujo</span>
+        <span class="tag future-tag burgundy" style="display:none">Sostenibilidad</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 4. RELACIONES CON CLIENTES -->
+    <div class="block" data-id="relaciones" onclick="toggleBlock('relaciones')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">04</span>
+          <span class="block-title">Relaciones con Clientes</span>
+        </div>
+        <span class="block-icon">❤️</span>
+      </div>
+      <p class="block-summary" data-present="Atención personalizada en tienda. Alta confianza y cercanía. Sin planes estructurados de fidelización. Valoraciones positivas de clima de servicio." data-future="CRM para segmentación y campañas personalizadas. App propia con reservas y consulta de precios. Programas de fidelización para público joven (25-45 años) y turistas.">Atención cercana y personalizada en tienda. Alta confianza como activo principal.</p>
+      <div class="block-tags">
+        <span class="tag">Atención personal</span>
+        <span class="tag gold">Confianza</span>
+        <span class="tag future-tag burgundy" style="display:none">CRM</span>
+        <span class="tag future-tag burgundy" style="display:none">App propia</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 5. SEGMENTOS DE CLIENTES -->
+    <div class="block" data-id="segmentos" onclick="toggleBlock('segmentos')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">05</span>
+          <span class="block-title">Segmentos de Clientes</span>
+        </div>
+        <span class="block-icon">👥</span>
+      </div>
+      <p class="block-summary" data-present="Clientela local de Tenerife, principalmente mujeres 35-65 años. Jubilados como segmento de mayor poder adquisitivo. Compradores de ocasiones especiales (bodas, aniversarios)." data-future="Generación X y Millennials (25-50 años) como target primario. Turistas en zonas estratégicas. Clientela internacional (Hispanoamérica, Marruecos). Líneas masculinas e infantiles.">Clientela local femenina 35-65 años. Jubilados. Compradores de ocasión especial.</p>
+      <div class="block-tags">
+        <span class="tag gold">Mujeres 35-65</span>
+        <span class="tag">Jubilados</span>
+        <span class="tag">Ocasión especial</span>
+        <span class="tag future-tag burgundy" style="display:none">Millennials</span>
+        <span class="tag future-tag burgundy" style="display:none">Turistas</span>
+        <span class="tag future-tag burgundy" style="display:none">Línea masculina</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 6. RECURSOS CLAVE -->
+    <div class="block" data-id="recursos" onclick="toggleBlock('recursos')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">06</span>
+          <span class="block-title">Recursos Clave</span>
+        </div>
+        <span class="block-icon">🏛️</span>
+      </div>
+      <p class="block-summary" data-present="Solidez financiera sin deuda. Stock de oro como activo revalorizante. Activos inmobiliarios en Tenerife. Equipo comprometido con baja rotación." data-future="ERP y sistemas de trazabilidad. Plataforma e-commerce. Marca propia consolidada. Red de tiendas en Canarias (objetivo +30M€ facturación en 2030).">Solidez financiera, stock de oro, activos inmobiliarios y equipo comprometido.</p>
+      <div class="block-tags">
+        <span class="tag gold">Stock de oro</span>
+        <span class="tag">Sin deuda</span>
+        <span class="tag">Inmuebles</span>
+        <span class="tag future-tag burgundy" style="display:none">ERP</span>
+        <span class="tag future-tag burgundy" style="display:none">Marca propia</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- 7. CANALES -->
+    <div class="block" data-id="canales" onclick="toggleBlock('canales')" tabindex="0" role="button" aria-expanded="false">
+      <div class="block-header">
+        <div class="block-meta">
+          <span class="block-number">07</span>
+          <span class="block-title">Canales</span>
+        </div>
+        <span class="block-icon">🏪</span>
+      </div>
+      <p class="block-summary" data-present="Tiendas físicas en Tenerife (zonas urbanas y centros comerciales). Sin presencia digital activa. Canal físico como único punto de venta." data-future="Tiendas físicas expandidas en Gran Canaria, Lanzarote y La Palma. E-commerce con catálogo actualizado. Redes sociales activas. Estrategia omnicanal por tipología de tienda (urbana, turística, CC).">Tiendas físicas en Tenerife. Canal físico exclusivo.</p>
+      <div class="block-tags">
+        <span class="tag">Tiendas físicas</span>
+        <span class="tag gold">Tenerife</span>
+        <span class="tag future-tag burgundy" style="display:none">Gran Canaria</span>
+        <span class="tag future-tag burgundy" style="display:none">Lanzarote</span>
+        <span class="tag future-tag burgundy" style="display:none">E-commerce</span>
+      </div>
+      <span class="expand-hint">VER DETALLE ↓</span>
+    </div>
+
+    <!-- DETAIL PANEL (shared) -->
+    <div class="detail-panel" id="detailPanel">
+      <button class="detail-close" onclick="closeDetail()" aria-label="Cerrar detalle">✕</button>
+      <div class="detail-header">
+        <span class="detail-icon" id="detailIcon"></span>
+        <div class="detail-title-group">
+          <h2 id="detailTitle"></h2>
+          <p id="detailSubtitle"></p>
+        </div>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+      <!-- 8. ESTRUCTURA DE COSTES -->
+      <div class="block costs" data-id="costes" onclick="toggleBlock('costes')" tabindex="0" role="button" aria-expanded="false">
+        <div class="block-header">
+          <div class="block-meta">
+            <span class="block-number">08</span>
+            <span class="block-title">Estructura de Costes</span>
+          </div>
+          <span class="block-icon">📉</span>
+        </div>
+        <p class="block-summary" data-present="Aprovisionamiento de metales preciosos (coste principal). Personal en tiendas. Arrendamientos. Seguridad (cristales blindados, sistemas). Sin deuda financiera." data-future="Inversión en ERP y digitalización. Apertura de nuevas tiendas en Canarias. Desarrollo de e-commerce y marca propia. Refuerzo logístico y RRHH para expansión.">Aprovisionamiento de metales preciosos, personal, alquileres y seguridad.</p>
+        <div class="block-tags">
+          <span class="tag">Aprovisionamiento</span>
+          <span class="tag">Personal</span>
+          <span class="tag">Arrendamientos</span>
+          <span class="tag future-tag" style="display:none">ERP / Digital</span>
+          <span class="tag future-tag" style="display:none">Nuevas tiendas</span>
+        </div>
+        <span class="expand-hint">VER DETALLE ↓</span>
+      </div>
+
+      <!-- 9. FUENTES DE INGRESOS -->
+      <div class="block revenue" data-id="ingresos" onclick="toggleBlock('ingresos')" tabindex="0" role="button" aria-expanded="false">
+        <div class="block-header">
+          <div class="block-meta">
+            <span class="block-number">09</span>
+            <span class="block-title">Fuentes de Ingresos</span>
+          </div>
+          <span class="block-icon">💰</span>
+        </div>
+        <p class="block-summary" data-present="Venta de joyería (oro, plata, acero). Compra-venta de metales preciosos y segunda mano. Empeños. Cobros al contado. Sin deuda." data-future="Facturación objetivo: +30M€ en 2030. E-commerce como canal complementario. Financiación a clientes como diferenciador. Nuevas líneas de producto (masculina, infantil, materiales alternativos).">Venta de joyería y metales preciosos. Compra-venta de segunda mano. Empeños al contado.</p>
+        <div class="block-tags">
+          <span class="tag">Venta joyería</span>
+          <span class="tag">Compra-venta oro</span>
+          <span class="tag">Empeños</span>
+          <span class="tag future-tag" style="display:none">+30M€ obj. 2030</span>
+          <span class="tag future-tag" style="display:none">Financiación</span>
+        </div>
+        <span class="expand-hint">VER DETALLE ↓</span>
+      </div>
+
+      <!-- Bottom detail panel -->
+      <div class="detail-panel" id="detailPanelBottom" style="grid-column: 1 / -1; margin-top: 0; display:none;">
+        <button class="detail-close" onclick="closeDetail()" aria-label="Cerrar detalle">✕</button>
+        <div class="detail-header">
+          <span class="detail-icon" id="detailIconBottom"></span>
+          <div class="detail-title-group">
+            <h2 id="detailTitleBottom"></h2>
+            <p id="detailSubtitleBottom"></p>
+          </div>
+        </div>
+        <div class="detail-body" id="detailBodyBottom"></div>
+      </div>
+    </div>
+
+  </div><!-- /canvas-grid -->
+</div><!-- /canvas-wrapper -->
+
+<footer>
+  <a href="https://www.tequierojewels.com" target="_blank" rel="noopener">tequierojewels.com</a>
+  &nbsp;·&nbsp; Business Model Canvas 2025–2030 &nbsp;·&nbsp; Elaborado a partir del Plan Estratégico
+</footer>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const BLOCKS = {
+  socios: {
+    icon: '🤝',
+    title: 'Socios Clave',
+    subtitle: 'Alianzas estratégicas y red de abastecimiento',
+    present: {
+      label: 'Situación 2025',
+      sections: [
+        {
+          title: 'Proveedores principales',
+          items: [
+            'SAR Recycling: proveedor estratégico de oro reciclado y segunda mano',
+            'Refinerías de metales preciosos para abastecimiento de materia prima',
+            'Fabricantes y talleres de joyería para producto terminado',
+            'Compañías de empeño y compra-venta locales',
+          ]
+        },
+        {
+          title: 'Naturaleza de las alianzas',
+          items: [
+            'Relación de dependencia parcial con SAR Recycling (riesgo identificado en DAFO)',
+            'Mercado de proveedores fragmentado en Canarias',
+            'Sin contratos de exclusividad documentados formalmente',
+            'Sector aún inmaduro con poca integración vertical',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Objetivo 2030',
+      sections: [
+        {
+          title: 'Diversificación de la cadena de suministro',
+          items: [
+            'Ampliar red de refinerías y fabricantes alternativos para reducir dependencia de SAR',
+            'Establecer acuerdos con refinerías de oro en Península e internacionales',
+            'Explorar viabilidad de integración vertical (refinería propia a largo plazo)',
+            'Alianzas con fabricantes de líneas masculinas, infantiles y materiales alternativos',
+          ]
+        },
+        {
+          title: 'Nuevas alianzas estratégicas',
+          items: [
+            'Partners tecnológicos para e-commerce, ERP y CRM',
+            'Agencias de medios y marketing digital para presencia omnicanal',
+            'Posibles adquisiciones de operadores locales menores en Canarias',
+            'Socios logísticos para envíos, devoluciones y escalabilidad',
+          ]
+        }
+      ]
+    }
+  },
+
+  actividades: {
+    icon: '⚙️',
+    title: 'Actividades Clave',
+    subtitle: 'Operaciones que hacen funcionar el modelo de negocio',
+    present: {
+      label: 'Situación 2025',
+      sections: [
+        {
+          title: 'Core del negocio',
+          items: [
+            'Venta al por menor de joyería en tiendas físicas (Tenerife)',
+            'Compra-venta de metales preciosos y joyas de segunda mano',
+            'Servicio de empeños con valoración y custodia',
+            'Gestión de escaparates y presentación de producto en tienda',
+          ]
+        },
+        {
+          title: 'Operaciones de soporte',
+          items: [
+            'Gestión de stock mediante control rudimentario (área de mejora)',
+            'Coordinación de personal de tienda y atención al cliente',
+            'Aprovisionamiento y relación con proveedores de metales',
+            'Cumplimiento normativo (Ley 17/1985 metales preciosos, RGPD)',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Objetivo 2030',
+      sections: [
+        {
+          title: 'Transformación digital y operativa',
+          items: [
+            'Lanzamiento y gestión de e-commerce con catálogo actualizado',
+            'Implantación de ERP para integrar inventario, ventas y facturación',
+            'Sistemas de trazabilidad de stock en tiempo real entre tiendas',
+            'Digitalización de procesos administrativos (papeleo de tiendas)',
+          ]
+        },
+        {
+          title: 'Expansión territorial',
+          items: [
+            '2026: apertura de 4 tiendas en Gran Canaria',
+            '2027: 2 Gran Canaria + 1 Lanzarote',
+            '2028: 3 Gran Canaria + 1 Lanzarote',
+            '2029: 1 La Palma — objetivo de red multinsular consolidada',
+            'Estandarización de procesos para escalabilidad de la red',
+          ]
+        }
+      ]
+    }
+  },
+
+  propuesta: {
+    icon: '💎',
+    title: 'Propuesta de Valor',
+    subtitle: 'El corazón del modelo de negocio de Te Quiero',
+    present: {
+      label: 'Propuesta actual 2025',
+      sections: [
+        {
+          title: 'Democratizar el lujo',
+          items: [
+            '"Permitir que cada cliente exprese su identidad a través de una joya"',
+            'Joyería como bien de lujo accesible para cualquier nivel adquisitivo',
+            'Joya como símbolo emocional vinculado a momentos vitales (bodas, aniversarios, regalos)',
+            'Oro como activo de inversión seguro y valor refugio, explicado con transparencia',
+          ]
+        },
+        {
+          title: 'Diferenciadores actuales',
+          items: [
+            'Transparencia en precios, quilataje y valoración en compra-venta',
+            'Servicio de empeños y segunda mano como ventaja frente a la competencia',
+            'Equipo cercano, honesto y con alta motivación',
+            'Variedad de surtido: oro, plata, acero — todas las edades y estilos',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Propuesta evolucionada 2030',
+      sections: [
+        {
+          title: 'Cadena líder en Canarias',
+          items: [
+            'Red de joyerías con mayor cobertura geográfica en el archipiélago',
+            'Marca propia con identidad diferenciada y posicionamiento de microlujo',
+            'Líneas específicas: masculina, infantil, materiales alternativos (acero, plata premium)',
+            'Experiencia de compra excelente en todos los puntos de contacto (tienda + online)',
+          ]
+        },
+        {
+          title: 'Nuevos vectores de valor',
+          items: [
+            'Personalización y microlujo como tendencias centrales de la oferta',
+            'Sostenibilidad: metales reciclados, packaging ecológico, economía circular',
+            'Financiación a clientes como propuesta diferencial frente a la competencia',
+            'Omnicanalidad: misma experiencia en tienda física, online y app',
+          ]
+        }
+      ]
+    }
+  },
+
+  relaciones: {
+    icon: '❤️',
+    title: 'Relaciones con Clientes',
+    subtitle: 'Cómo se construye y mantiene la relación con cada segmento',
+    present: {
+      label: 'Situación 2025',
+      sections: [
+        {
+          title: 'Tipo de relación actual',
+          items: [
+            'Atención personal y directa en tienda como principal vínculo',
+            'Alta percepción de confianza y cercanía por parte del cliente',
+            'Conocimiento del cliente por repetición de visitas (relación informal)',
+            'Sin planes estructurados de fidelización documentados',
+          ]
+        },
+        {
+          title: 'Áreas de mejora identificadas',
+          items: [
+            'Ausencia de CRM o base de datos de clientes segmentada',
+            'Sin comunicación digital activa (redes sociales, email marketing)',
+            'Tiempos de espera en empeños y reservas que generan fricción',
+            'Poca orientación al turista y al cliente internacional',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Objetivo 2030',
+      sections: [
+        {
+          title: 'Fidelización y CRM',
+          items: [
+            'CRM integrado para segmentar y activar campañas personalizadas',
+            'Programas de fidelización específicos para público joven (25-45 años) y turistas',
+            'App propia para reservas, tasaciones y consulta de precios en tiempo real',
+            'Chat y atención rápida multicanal para reducir tiempos de respuesta',
+          ]
+        },
+        {
+          title: 'Experiencia de cliente',
+          items: [
+            'Escaparates renovados y comunicación activa de ofertas en tienda',
+            'Personal formado en idiomas para atención a turistas (inglés, alemán)',
+            'Experiencias de compra personalizadas alineadas con microlujo y sostenibilidad',
+            'Campañas dirigidas a jóvenes sobre el oro como activo seguro y regalo',
+          ]
+        }
+      ]
+    }
+  },
+
+  segmentos: {
+    icon: '👥',
+    title: 'Segmentos de Clientes',
+    subtitle: 'A quién sirve Joyerías Te Quiero',
+    present: {
+      label: 'Segmentos actuales 2025',
+      sections: [
+        {
+          title: 'Segmento primario',
+          items: [
+            'Mujeres locales de 35 a 65 años — mayor poder adquisitivo y frecuencia de compra',
+            'Jubilados como segmento clave: mayor capacidad de ahorro e inversión',
+            'Compradores de ocasión especial: bodas, aniversarios, comuniones, herencias',
+            'Clientela local de Santa Cruz de Tenerife y La Laguna (renta más alta de la isla)',
+          ]
+        },
+        {
+          title: 'Segmento secundario / latente',
+          items: [
+            'Población inmigrante con fuerte cultura joyera (Hispanoamérica, Marruecos)',
+            'Compradores de inversión: clientes que buscan oro como valor refugio',
+            'Turistas internacionales en la isla (mercado aún no trabajado de forma activa)',
+            'Hombres y familias jóvenes (segmento desatendido en surtido actual)',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Segmentos objetivo 2030',
+      sections: [
+        {
+          title: 'Ampliación del target',
+          items: [
+            'Generación X (40-55 años) como target primario: mayor capacidad de compra',
+            'Millennials (25-40 años): atraer con microlujo, personalización y e-commerce',
+            'Turistas en zonas estratégicas (aeropuertos, centros turísticos, CC)',
+            'Clientela internacional en Gran Canaria, Lanzarote y La Palma',
+          ]
+        },
+        {
+          title: 'Nuevos segmentos por línea de producto',
+          items: [
+            'Hombres: nueva línea masculina de joyería y accesorios (nicho desatendido)',
+            'Bebés e infantil: joyas para bautizos, primeras comuniones — segmento emocional',
+            'Inversores minoristas: posicionamiento del oro como activo alternativo accesible',
+            'Clientes digitales: perfil que descubre la marca online y compra en tienda o web',
+          ]
+        }
+      ]
+    }
+  },
+
+  recursos: {
+    icon: '🏛️',
+    title: 'Recursos Clave',
+    subtitle: 'Los activos que hacen posible la propuesta de valor',
+    present: {
+      label: 'Recursos actuales 2025',
+      sections: [
+        {
+          title: 'Recursos financieros y tangibles',
+          items: [
+            'Alta liquidez y ausencia de deuda financiera (solvencia destacada)',
+            'Stock de oro y joyas como activo que tiende a revalorizarse',
+            'Activos inmobiliarios en Tenerife que refuerzan la estabilidad patrimonial',
+            'Márgenes de EBITDA alineados con benchmarks del sector joyero',
+          ]
+        },
+        {
+          title: 'Recursos humanos e intangibles',
+          items: [
+            'Equipo comprometido con alta motivación y baja rotación de personal',
+            'Conocimiento del mercado local y relaciones con proveedores consolidadas',
+            'Reputación de transparencia y confianza con la clientela local',
+            'Posicionamiento como una de las cadenas con mayor cobertura en Tenerife',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Recursos a desarrollar hacia 2030',
+      sections: [
+        {
+          title: 'Transformación tecnológica',
+          items: [
+            'ERP para integración y automatización de inventario, ventas y finanzas',
+            'Plataforma e-commerce propia con catálogo y pasarela de pago',
+            'CRM para gestión de base de datos de clientes y campañas segmentadas',
+            'Sistemas de trazabilidad de stock en tiempo real (tiendas + almacén)',
+          ]
+        },
+        {
+          title: 'Activos estratégicos de marca',
+          items: [
+            'Marca propia: identidad diferenciada bajo conceptos de exclusividad y microlujo',
+            'Red de tiendas en 4 islas (Tenerife, Gran Canaria, Lanzarote, La Palma)',
+            'Talento formado en idiomas, ventas consultivas y atención omnicanal',
+            'Facturación objetivo: superar 30 millones € en 2030',
+          ]
+        }
+      ]
+    }
+  },
+
+  canales: {
+    icon: '🏪',
+    title: 'Canales',
+    subtitle: 'Cómo llega la propuesta de valor al cliente',
+    present: {
+      label: 'Canales actuales 2025',
+      sections: [
+        {
+          title: 'Canal físico (único activo)',
+          items: [
+            'Tiendas físicas en Tenerife: zonas urbanas (Santa Cruz, La Laguna) y centros comerciales',
+            'Escaparates como principal herramienta de atracción y comunicación visual',
+            'Presencia en zonas de alta renta per cápita de la isla',
+            'Sin página web activa ni presencia en redes sociales estructurada',
+          ]
+        },
+        {
+          title: 'Brecha digital identificada',
+          items: [
+            'Ausencia de e-commerce — pérdida de clientes digitales',
+            'Redes sociales sin estrategia ni publicación regular',
+            'Sin presencia en Google My Business optimizada para turistas',
+            'Penetración digital en Canarias por debajo de la media nacional (57%)',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Estrategia omnicanal 2030',
+      sections: [
+        {
+          title: 'Expansión de la red física',
+          items: [
+            '2026: 4 nuevas tiendas en Gran Canaria',
+            '2027: 2 Gran Canaria + 1 Lanzarote',
+            '2028: 3 Gran Canaria + 1 Lanzarote',
+            '2029: 1 La Palma · Objetivo: liderazgo de cobertura en Canarias',
+          ]
+        },
+        {
+          title: 'Canal digital y omnicanalidad',
+          items: [
+            'E-commerce con catálogo actualizado, pasarela segura y envíos dentro de las islas',
+            'Redes sociales con campañas regulares orientadas a tendencias y captación joven',
+            'App propia para reservas, tasaciones y fidelización de clientes',
+            'Segmentación por tipología de tienda: urbana, turística y centro comercial',
+          ]
+        }
+      ]
+    }
+  },
+
+  costes: {
+    icon: '📉',
+    title: 'Estructura de Costes',
+    subtitle: 'Principales partidas de coste del modelo de negocio',
+    present: {
+      label: 'Costes 2025',
+      sections: [
+        {
+          title: 'Costes principales',
+          items: [
+            'Aprovisionamiento de metales preciosos (mayor partida — dependiente del precio del oro)',
+            'Personal: equipo de tiendas, costes alineados con empresa mediana del sector',
+            'Arrendamientos de locales comerciales en zonas de alto tráfico',
+            'Seguridad: cristales blindados, alarmas y sistemas de vigilancia (obligatorio legal)',
+          ]
+        },
+        {
+          title: 'Modelo de costes actual',
+          items: [
+            'Estructura sin endeudamiento financiero — coste de capital muy bajo',
+            'Cobros al contado (sin coste de crédito al cliente)',
+            'Control de gasto como política interna activa',
+            'Control de stock rudimentario — área de mejora con impacto en eficiencia',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Inversiones clave 2025–2030',
+      sections: [
+        {
+          title: 'Inversiones en transformación',
+          items: [
+            'ERP y digitalización de operaciones: inversión necesaria para escalar',
+            'Desarrollo e implantación de e-commerce y presencia digital',
+            'Apertura y equipamiento de nuevas tiendas en Gran Canaria, Lanzarote y La Palma',
+            'Formación de personal: idiomas, ventas consultivas y omnicanalidad',
+          ]
+        },
+        {
+          title: 'Gestión financiera hacia 2030',
+          items: [
+            'Mantener política de austeridad y control del gasto durante la expansión',
+            'Optimizar márgenes mediante negociación de condiciones con proveedores clave',
+            'Mejorar gestión de almacén y reposición para reducir costes de stock',
+            'Aprovechamiento de ventajas fiscales canarias (IGIC 6,5% vs IVA 21%) como ventaja competitiva',
+          ]
+        }
+      ]
+    }
+  },
+
+  ingresos: {
+    icon: '💰',
+    title: 'Fuentes de Ingresos',
+    subtitle: 'Cómo y de dónde obtiene valor económico Te Quiero',
+    present: {
+      label: 'Ingresos actuales 2025',
+      sections: [
+        {
+          title: 'Líneas de ingreso principales',
+          items: [
+            'Venta de joyería nueva: oro (mayor valor), plata y acero (mayor rotación)',
+            'Compra-venta de metales preciosos: margen en transacciones de segunda mano',
+            'Empeños: ingresos por custodia y diferencial de rescate/vencimiento',
+            'Revalorización del stock de oro como activo patrimonial',
+          ]
+        },
+        {
+          title: 'Modelo de cobro',
+          items: [
+            'Cobros al contado — sin riesgo de crédito al cliente',
+            'Sin sistema de financiación a clientes (ventaja no explotada)',
+            'Precio del oro como variable crítica en márgenes de la categoría principal',
+            'IGIC 6,5% vs IVA 21% en Península — competitividad de precio significativa',
+          ]
+        }
+      ]
+    },
+    future: {
+      label: 'Objetivos de ingreso 2030',
+      sections: [
+        {
+          title: 'Objetivo financiero: +30M€',
+          items: [
+            'Facturación objetivo 2030: superar 30 millones de euros (vs situación actual)',
+            'Crecimiento mediante apertura de nuevas tiendas en Canarias (expansión orgánica)',
+            'E-commerce como canal complementario con potencial de crecimiento acelerado',
+            'Acquisición de operadores locales menores para acelerar el crecimiento',
+          ]
+        },
+        {
+          title: 'Nuevas líneas de ingreso',
+          items: [
+            'Financiación a clientes como servicio diferencial (sin coste directo visible para el cliente)',
+            'Nuevas líneas de producto: masculina, infantil, materiales alternativos (plata premium, acero)',
+            'Marca propia: mayor margen frente a venta de marcas de terceros',
+            'Placero (lanzamiento sept. 2026): nueva vertical de negocio contemplada en el plan',
+          ]
+        }
+      ]
+    }
+  }
+};
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let currentHorizon = 'present';
+let activeBlock = null;
+
+// ─── HORIZON TOGGLE ───────────────────────────────────────────────────────────
+function setHorizon(horizon) {
+  currentHorizon = horizon;
+
+  // Update toggle labels
+  document.querySelectorAll('.horizon-label').forEach(el => {
+    el.classList.toggle('active', el.dataset.horizon === horizon);
+  });
+
+  // Update dot and text
+  const dot = document.getElementById('horizonDot');
+  const text = document.getElementById('horizonText');
+  if (horizon === 'present') {
+    dot.className = 'horizon-dot';
+    text.textContent = 'Situación actual · Joyerías Te Quiero, Tenerife';
+  } else {
+    dot.className = 'horizon-dot future';
+    text.textContent = 'Visión 2030 · Plan estratégico de expansión en Canarias';
+  }
+
+  // Update block summaries and tags
+  document.querySelectorAll('.block').forEach(block => {
+    const summary = block.querySelector('.block-summary');
+    if (summary) {
+      summary.textContent = horizon === 'present'
+        ? summary.dataset.present
+        : summary.dataset.future;
+    }
+
+    block.classList.toggle('future-mode', horizon === 'future');
+
+    // Show/hide future tags
+    block.querySelectorAll('.future-tag').forEach(tag => {
+      tag.style.display = horizon === 'future' ? '' : 'none';
+    });
+  });
+
+  // Refresh open detail panel
+  if (activeBlock) {
+    renderDetail(activeBlock);
+  }
+}
+
+// ─── DETAIL PANEL ────────────────────────────────────────────────────────────
+function toggleBlock(id) {
+  const isBottomBlock = id === 'costes' || id === 'ingresos';
+  const panel = isBottomBlock ? document.getElementById('detailPanelBottom') : document.getElementById('detailPanel');
+
+  if (activeBlock === id) {
+    closeDetail();
+    return;
+  }
+
+  // Close any open panel first
+  closeDetail(false);
+
+  activeBlock = id;
+
+  // Mark block as expanded
+  document.querySelectorAll('.block').forEach(b => {
+    b.classList.remove('expanded');
+    b.setAttribute('aria-expanded', 'false');
+  });
+
+  const blockEl = document.querySelector(`.block[data-id="${id}"]`);
+  if (blockEl) {
+    blockEl.classList.add('expanded');
+    blockEl.setAttribute('aria-expanded', 'true');
+  }
+
+  renderDetail(id);
+
+  panel.style.display = 'block';
+  panel.classList.add('visible');
+  if (currentHorizon === 'future') panel.classList.add('future-mode');
+  else panel.classList.remove('future-mode');
+
+  // Scroll panel into view
+  setTimeout(() => {
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 50);
+}
+
+function renderDetail(id) {
+  const data = BLOCKS[id];
+  if (!data) return;
+
+  const isBottomBlock = id === 'costes' || id === 'ingresos';
+  const suffix = isBottomBlock ? 'Bottom' : '';
+
+  const iconEl = document.getElementById(`detailIcon${suffix}`);
+  const titleEl = document.getElementById(`detailTitle${suffix}`);
+  const subtitleEl = document.getElementById(`detailSubtitle${suffix}`);
+  const bodyEl = document.getElementById(`detailBody${suffix}`);
+
+  iconEl.textContent = data.icon;
+  titleEl.textContent = data.title;
+  subtitleEl.textContent = data.subtitle;
+
+  const presentData = data.present;
+  const futureData = data.future;
+
+  const isFuture = currentHorizon === 'future';
+
+  bodyEl.innerHTML = `
+    <div class="detail-section">
+      <h3>${isFuture ? futureData.label : presentData.label}</h3>
+      ${renderSection(isFuture ? futureData.sections[0] : presentData.sections[0], false)}
+    </div>
+    <div class="detail-section ${isFuture ? 'future-section' : ''}">
+      <h3>${isFuture ? (futureData.sections[1]?.title || futureData.label) : presentData.sections[1]?.title || ''}</h3>
+      ${renderSection(isFuture ? futureData.sections[1] : presentData.sections[1], isFuture)}
+    </div>
+  `;
+}
+
+function renderSection(section, isFuture) {
+  if (!section) return '';
+  return `<ul class="detail-list">
+    ${section.items.map(item => `<li>${item}</li>`).join('')}
+  </ul>`;
+}
+
+function closeDetail(resetActive = true) {
+  document.getElementById('detailPanel').style.display = 'none';
+  document.getElementById('detailPanel').classList.remove('visible', 'future-mode');
+  document.getElementById('detailPanelBottom').style.display = 'none';
+  document.getElementById('detailPanelBottom').classList.remove('visible', 'future-mode');
+
+  document.querySelectorAll('.block').forEach(b => {
+    b.classList.remove('expanded');
+    b.setAttribute('aria-expanded', 'false');
+  });
+
+  if (resetActive) activeBlock = null;
+}
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDetail();
+});
+
+document.querySelectorAll('.block').forEach(block => {
+  block.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const id = block.dataset.id;
+      if (id) toggleBlock(id);
+    }
+  });
+});
+</script>
+</body>
+</html>
