@@ -100,8 +100,7 @@ export default function Block({
   return (
     <motion.div
       variants={blockItem}
-      className="min-w-0"
-      style={dark ? undefined : { gridArea: block.area }}
+      className={`min-w-0${dark ? "" : ` area-${block.area}`}`}
     >
       <motion.div
         ref={mag.ref}
