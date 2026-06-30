@@ -27,8 +27,10 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>
             Reivindicando el valor
           </div>
-          <div style={{ fontSize: 80, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>
-            de <span style={{ color: "#dcc08c" }}>lo accesible</span>.
+          <div style={{ display: "flex", fontSize: 80, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>
+            <span>de&nbsp;</span>
+            <span style={{ color: "#dcc08c" }}>lo accesible</span>
+            <span>.</span>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 30 }}>
